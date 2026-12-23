@@ -23,10 +23,28 @@ interface LayoutProps {
   showFooter?: boolean;
 }
 
+// Fondo según idioma: es mantiene el rojo de siempre; en usa el azul de la
+// bandera de EE.UU. (Old Glory Blue #0A3161) y pt el verde de la bandera de
+// Brasil (#009C3B), de un tono más oscuro arriba al color de la bandera abajo.
+// Mismo criterio que el hub (games-boilerplate). Otros idiomas caen al rojo.
+const BACKGROUND_BY_LANGUAGE: Record<string, { from: string; to: string }> = {
+  es: { from: "#a34747", to: "#F44336" },
+  en: { from: "#061d3a", to: "#0A3161" },
+  pt: { from: "#005c23", to: "#009C3B" },
+};
+function languageBackground(lang: string) {
+  return BACKGROUND_BY_LANGUAGE[lang] ?? BACKGROUND_BY_LANGUAGE.es;
+}
+
 const Layout: React.FC<LayoutProps> = ({ children, onBack, showFooter = false }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, currentLanguage } = useLanguage();
+  const bg = languageBackground(currentLanguage);
+  // El body asoma en el overscroll de celular: que acompañe al idioma.
+  useEffect(() => {
+    document.body.style.backgroundColor = bg.from;
+  }, [bg.from]);
   const canvasRef = useRef<HTMLDivElement>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -68,7 +86,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onBack, showFooter = false })
         display: "flex",
         flexDirection: "column",
         position: "relative",
-        background: "linear-gradient(#a34747, #F44336)",
+        background: `linear-gradient(${bg.from}, ${bg.to})`,
         overflow: "hidden",
         pb: 2,
       }}>
@@ -149,7 +167,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onBack, showFooter = false })
       </Box>
 
       <Drawer anchor="left" open={menuOpen} onClose={() => setMenuOpen(false)}
-        PaperProps={{ sx: { width: 280, background: "linear-gradient(180deg, #a34747 0%, #F44336 100%)" } }}>
+        PaperProps={{ sx: { width: 280, background: `linear-gradient(180deg, ${bg.from} 0%, ${bg.to} 100%)` } }}>
         <Box sx={{ pt: 4, pb: 2 }}>
           <Box sx={{ textAlign: "center", fontFamily: "Lobster, cursive", fontSize: 32, color: "#fff", mb: 3, px: 2 }}>
             {t.appName}
