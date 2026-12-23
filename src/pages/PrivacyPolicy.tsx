@@ -70,11 +70,11 @@ const content: Record<SupportedLanguage, PolicyContent> = {
   },
   en: {
     title: "Privacy Policy",
-    intro: "At Encastralo (encastralo.com) we respect your privacy. This policy explains what information is collected and how it's used.",
+    intro: "At TenBlocks (encastralo.com) we respect your privacy. This policy explains what information is collected and how it's used.",
     sections: [
       {
         heading: "1. Information we collect",
-        body: "Encastralo does not directly collect personal data. Your game progress (best score per variant, chosen language) is saved locally on your device (localStorage) and is never sent to any server.",
+        body: "TenBlocks does not directly collect personal data. Your game progress (best score per variant, chosen language) is saved locally on your device (localStorage) and is never sent to any server.",
       },
       {
         heading: "2. Advertising — Google AdSense",
@@ -123,11 +123,11 @@ const content: Record<SupportedLanguage, PolicyContent> = {
   },
   pt: {
     title: "Política de Privacidade",
-    intro: "No Encastralo (encastralo.com) respeitamos sua privacidade. Esta política explica quais informações são coletadas e como são usadas.",
+    intro: "Em Encaixados (encastralo.com) respeitamos sua privacidade. Esta política explica quais informações são coletadas e como são usadas.",
     sections: [
       {
         heading: "1. Informações que coletamos",
-        body: "O Encastralo não coleta dados pessoais diretamente. Seu progresso no jogo (recorde de cada variante, idioma escolhido) é salvo localmente no seu dispositivo (localStorage) e nunca é enviado a nenhum servidor.",
+        body: "Encaixados não coleta dados pessoais diretamente. Seu progresso no jogo (recorde de cada variante, idioma escolhido) é salvo localmente no seu dispositivo (localStorage) e nunca é enviado a nenhum servidor.",
       },
       {
         heading: "2. Publicidade — Google AdSense",

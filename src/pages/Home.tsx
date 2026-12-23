@@ -145,7 +145,7 @@ export default function Home() {
       );
       const shareUrl = "https://www.encastralo.com";
       const shareData: ShareData = {
-        title: "Encastralo",
+        title: t.appName,
         text: `${t.shareRecordText(Number(scoreValue))}\n${shareUrl}`,
       };
       if (imageFile && (!navigator.canShare || navigator.canShare({ files: [imageFile] }))) {
